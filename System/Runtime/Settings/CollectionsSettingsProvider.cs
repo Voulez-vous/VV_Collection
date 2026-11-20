@@ -9,7 +9,7 @@ namespace VV.Collecting
     public class CollectionsSettingsProvider : SettingsProvider
     {
         #if UNITY_EDITOR
-        private SerializedObject _settings;
+        protected SerializedObject _settings;
         
         public CollectionsSettingsProvider(string path, SettingsScope scopes, IEnumerable<string> keywords = null) : base(path, scopes, keywords) { }
         

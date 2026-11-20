@@ -21,16 +21,16 @@ namespace VV.Collecting
     [CreateAssetMenu(menuName = "VV/Collectables/CollectionSO", fileName = "CollectionSO")]
     public class CollectionSO : ScriptableObject
     {
-        [SerializeField] [ReadOnly] private string uniqueId;
+        [SerializeField] [ReadOnly] protected string uniqueId;
         
         public string UniqueId => uniqueId;
         
-        [SerializeField] private List<CollectableSOBase> collectableCollection;
-        [SerializeField] private string collectionName;
+        [SerializeField] protected List<CollectableSOBase> collectableCollection;
+        [SerializeField] protected string collectionName;
         [SerializeField] 
         [Obsolete("This field should not be implemented in the package but directly in the projects that needs it.")] 
         private int score;
-        [SerializeField] private RuntimeCollection runtimeCollectionTemplate;
+        [SerializeField] protected RuntimeCollection runtimeCollectionTemplate;
         
         
         [field:SerializeField, DontCreateProperty] [CreateProperty]
@@ -51,6 +51,7 @@ namespace VV.Collecting
         public int Score => score;
         
         public int Count => collectableCollection.Count;
+        public IReadOnlyList<CollectableSOBase> CollectableCollection => collectableCollection;
         
         public RuntimeCollection RuntimeCollectionTemplate => runtimeCollectionTemplate;
 

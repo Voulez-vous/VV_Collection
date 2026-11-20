@@ -22,7 +22,7 @@ namespace VV.Collecting
     /// Static manager, used to instantiate the runtime collections.
     /// </summary>
     [Serializable]
-    public static class CollectionManager
+    public static partial class CollectionManager
     {
         public static Dictionary<CollectionType, RuntimeCollection> RuntimeCollections { get; set; } = new();
         public static Dictionary<string, CollectionType> CollectionIdToType { get; set; } = new();
@@ -41,7 +41,7 @@ namespace VV.Collecting
         /// Called after first scene loaded and after Awake is called.
         /// </summary>
         [RuntimeInitializeOnLoadMethod]
-        static void OnRuntimeInitialized()
+        public static void OnRuntimeInitialized()
         {
             try
             {
