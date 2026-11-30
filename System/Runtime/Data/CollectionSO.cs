@@ -57,16 +57,20 @@ namespace VV.Collecting
 
         protected virtual void OnEnable()
         {
-            CollectableSOBase.CollectableCreated += OnCollectableCreated;
+            // CollectableSOBase.CollectableCreated += OnCollectableCreated;
             CollectableSOBase.CollectableDestroyed += OnCollectableDestroyed;
         }
 
         protected virtual void OnDisable()
         {
-            CollectableSOBase.CollectableCreated -= OnCollectableCreated;
+            // CollectableSOBase.CollectableCreated -= OnCollectableCreated;
             CollectableSOBase.CollectableDestroyed -= OnCollectableDestroyed;
         }
 
+        /// <summary>
+        /// Causes issues of collectables added to collections they don't belong to.
+        /// </summary>
+        /// <param name="collectable"></param>
         protected virtual void OnCollectableCreated(CollectableSOBase collectable)
         {
             if (!collectable.name.Contains(collectionName) || collectableCollection.Contains(collectable)) return;
@@ -180,8 +184,8 @@ namespace VV.Collecting
 
                 if (modified)
                 {
-                    EditorSceneManager.MarkSceneDirty(scene); // Mark scene dirty
-                    EditorSceneManager.SaveScene(scene);      // Save scene
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    EditorSceneManager.SaveScene(scene);
                     Debug.Log($"Saved changes to scene: {scenePath}");
                 }
             }
